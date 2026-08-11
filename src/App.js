@@ -19,18 +19,101 @@ const settings = {
 //   https://docs.alchemy.com/reference/alchemy-sdk-api-surface-overview#api-surface
 const alchemy = new Alchemy(settings);
 
+function formatDate(unixTimestamp) {
+  if (!unixTimestamp) {
+    return 'N/A';
+  }
+
+  return new Date(unixTimestamp * 1000).toLocaleString();
+}
+
+function formatValue(value) {
+  if (value === null || value === undefined) {
+    return 'N/A';
+  }
+
+  if (typeof value === 'object' && typeof value.toString === 'function') {
+    return value.toString();
+  }
+
+  return String(value);
+}
+
 function App() {
   const [blockNumber, setBlockNumber] = useState();
+  const [block, setBlock] = useState();
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    async function getBlockNumber() {
-      setBlockNumber(await alchemy.core.getBlockNumber());
+    async function loadBlock() {
+      try {
+        const latestBlockNumber = await alchemy.core.getBlockNumber();
+        const latestBlock = await alchemy.core.getBlock(latestBlockNumber);
+
+        setBlockNumber(latestBlockNumber);
+        setBlock(latestBlock);
+        setError('');
+      } catch (e) {
+        setError('Unable to load block data. Check your API key and network settings.');
+      }
     }
 
-    getBlockNumber();
-  });
+    loadBlock();
+  }, []);
 
-  return <div className="App">Block Number: {blockNumber}</div>;
+  if (error) {
+    return <div className="App error">{error}</div>;
+  }
+
+  return (
+    <div className="App">
+      <h1>Ethereum Block Explorer</h1>
+      <p className="subtitle">Latest block details from Alchemy</p>
+
+      <div className="card">
+        <div className="row">
+          <span>Block Number</span>
+          <strong>{formatValue(blockNumber)}</strong>
+        </div>
+        <div className="row">
+          <span>Hash</span>
+          <strong className="mono">{formatValue(block?.hash)}</strong>
+        </div>
+        <div className="row">
+          <span>Parent Hash</span>
+          <strong className="mono">{formatValue(block?.parentHash)}</strong>
+        </div>
+        <div className="row">
+          <span>Timestamp</span>
+          <strong>{formatDate(block?.timestamp)}</strong>
+        </div>
+        <div className="row">
+          <span>Miner</span>
+          <strong className="mono">{formatValue(block?.miner)}</strong>
+        </div>
+        <div className="row">
+          <span>Transactions</span>
+          <strong>{formatValue(block?.transactions?.length)}</strong>
+        </div>
+        <div className="row">
+          <span>Gas Used</span>
+          <strong>{formatValue(block?.gasUsed)}</strong>
+        </div>
+        <div className="row">
+          <span>Gas Limit</span>
+          <strong>{formatValue(block?.gasLimit)}</strong>
+        </div>
+        <div className="row">
+          <span>Base Fee Per Gas</span>
+          <strong>{formatValue(block?.baseFeePerGas)}</strong>
+        </div>
+        <div className="row">
+          <span>Nonce</span>
+          <strong>{formatValue(block?.nonce)}</strong>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default App;
