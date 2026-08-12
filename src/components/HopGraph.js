@@ -40,30 +40,30 @@ function layoutGraph(nodes) {
 
 function nodeFill(node) {
   if (node.isSeed) {
-    return '#2b6cb0';
+    return '#22c55e';
   }
 
   const tag = node.label?.tags?.[0];
   switch (tag) {
     case 'exchange':
     case 'cex':
-      return '#805ad5';
+      return '#a855f7';
     case 'dex':
     case 'defi':
-      return '#3182ce';
+      return '#0ea5e9';
     case 'mixer':
     case 'privacy':
-      return '#c53030';
+      return '#ef4444';
     case 'bridge':
-      return '#dd6b20';
+      return '#f97316';
     case 'person':
     case 'public':
-      return '#38a169';
+      return '#4ade80';
     case 'token':
     case 'stablecoin':
-      return '#718096';
+      return '#94a3b8';
     default:
-      return '#4a5568';
+      return '#64748b';
   }
 }
 
@@ -93,7 +93,7 @@ function HopGraph({ graph, onSelectNode }) {
             refY="3"
             orient="auto"
           >
-            <path d="M0,0 L6,3 L0,6 Z" fill="#a0aec0" />
+            <path d="M0,0 L6,3 L0,6 Z" fill="#6b7f94" />
           </marker>
         </defs>
 
