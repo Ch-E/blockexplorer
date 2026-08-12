@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import alchemy from '../alchemy';
+import AddressLabel from '../components/AddressLabel';
 import Breadcrumbs from '../components/Breadcrumbs';
 import DetailRow from '../components/DetailRow';
 import LoadingState from '../components/LoadingState';
@@ -97,13 +98,7 @@ function BlockPage() {
         </DetailRow>
         <DetailRow label="Timestamp">{formatDate(block.timestamp)}</DetailRow>
         <DetailRow label="Miner">
-          {block.miner ? (
-            <Link className="mono drill-link" to={`/address/${block.miner}`}>
-              {formatValue(block.miner)}
-            </Link>
-          ) : (
-            'N/A'
-          )}
+          <AddressLabel address={block.miner} />
         </DetailRow>
         <DetailRow label="Transactions">{formatValue(transactions.length)}</DetailRow>
         <DetailRow label="Gas Used">{formatValue(block.gasUsed)}</DetailRow>
@@ -147,14 +142,10 @@ function BlockPage() {
                       {typeof tx !== 'string' && (
                         <>
                           <DetailRow label="From">
-                            <span className="mono" title={tx.from}>
-                              {shortenHash(tx.from)}
-                            </span>
+                            <AddressLabel address={tx.from} link={false} />
                           </DetailRow>
                           <DetailRow label="To">
-                            <span className="mono" title={tx.to}>
-                              {shortenHash(tx.to)}
-                            </span>
+                            <AddressLabel address={tx.to} link={false} />
                           </DetailRow>
                           <DetailRow label="Value">{formatEther(tx.value)}</DetailRow>
                         </>

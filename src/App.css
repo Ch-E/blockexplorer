@@ -350,6 +350,201 @@ h3 {
   max-width: 100%;
 }
 
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 16px;
+}
+
+.app-nav a {
+  color: #2b6cb0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-nav a:hover {
+  text-decoration: underline;
+}
+
+.page-section-wide {
+  width: min(1100px, 100%);
+}
+
+.entity-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+
+.entity-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.tag-exchange,
+.tag-cex {
+  background: #805ad5;
+}
+
+.tag-dex,
+.tag-defi {
+  background: #3182ce;
+}
+
+.tag-mixer,
+.tag-privacy {
+  background: #c53030;
+}
+
+.tag-bridge {
+  background: #dd6b20;
+}
+
+.tag-person,
+.tag-public {
+  background: #38a169;
+}
+
+.tag-token,
+.tag-stablecoin {
+  background: #718096;
+}
+
+.tag-unknown {
+  background: #4a5568;
+}
+
+.address-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.address-label-link {
+  text-decoration: none;
+}
+
+.address-label-link:hover .address-label-hash {
+  text-decoration: underline;
+}
+
+.action-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.action-link {
+  display: inline-block;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.hop-depth-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+.hop-depth-control select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.hop-graph-wrap {
+  text-align: left;
+}
+
+.hop-graph {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  overflow: visible;
+}
+
+.hop-column-label {
+  fill: #718096;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hop-edge {
+  stroke: #a0aec0;
+  stroke-width: 2;
+}
+
+.hop-node-title {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hop-node-hash {
+  fill: #e2e8f0;
+  font-size: 10px;
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.hop-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 14px 0;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.hop-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.swatch-seed { background: #2b6cb0; }
+.swatch-exchange { background: #805ad5; }
+.swatch-dex { background: #3182ce; }
+.swatch-mixer { background: #c53030; }
+.swatch-bridge { background: #dd6b20; }
+.swatch-person { background: #38a169; }
+.swatch-unknown { background: #4a5568; }
+
+.hop-hint {
+  margin: 0 0 16px;
+}
+
+.hop-edge-list {
+  margin-top: 8px;
+}
+
+.hop-edge-row {
+  font-size: 0.92rem;
+}
+
 @media (max-width: 640px) {
   .address-form {
     flex-direction: column;
@@ -362,5 +557,9 @@ h3 {
 
   .row strong {
     max-width: 100%;
+  }
+
+  .address-label {
+    justify-content: flex-start;
   }
 }

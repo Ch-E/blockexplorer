@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import alchemy from '../alchemy';
+import AddressLabel from '../components/AddressLabel';
 import Breadcrumbs from '../components/Breadcrumbs';
 import DetailRow from '../components/DetailRow';
 import LoadingState from '../components/LoadingState';
+import { getAddressLabel } from '../labels';
+import { fetchAddressTransfers } from '../transfers';
 import {
   formatEther,
   formatTransferValue,
@@ -13,51 +16,13 @@ import {
   shortenHash,
 } from '../utils';
 
-const TRANSFER_CATEGORIES = ['external', 'erc20', 'erc721', 'erc1155'];
-
-async function fetchAddressTransfers(address) {
-  const sharedParams = {
-    fromBlock: '0x0',
-    category: TRANSFER_CATEGORIES,
-    withMetadata: true,
-    excludeZeroValue: false,
-    maxCount: 50,
-    order: 'desc',
-  };
-
-  const [outbound, inbound] = await Promise.all([
-    alchemy.core.getAssetTransfers({ ...sharedParams, fromAddress: address }),
-    alchemy.core.getAssetTransfers({ ...sharedParams, toAddress: address }),
-  ]);
-
-  const transfers = [
-    ...outbound.transfers.map((transfer) => ({ ...transfer, direction: 'out' })),
-    ...inbound.transfers.map((transfer) => ({ ...transfer, direction: 'in' })),
-  ];
-
-  const seen = new Set();
-  return transfers
-    .filter((transfer) => {
-      const key = `${transfer.hash}-${transfer.uniqueId || transfer.category}-${transfer.from}-${transfer.to}`;
-      if (seen.has(key)) {
-        return false;
-      }
-      seen.add(key);
-      return true;
-    })
-    .sort((a, b) => {
-      const blockA = parseInt(a.blockNum, 16);
-      const blockB = parseInt(b.blockNum, 16);
-      return blockB - blockA;
-    });
-}
-
 function AddressPage() {
   const { address } = useParams();
   const [balance, setBalance] = useState(null);
   const [transfers, setTransfers] = useState([]);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+  const label = getAddressLabel(address);
 
   useEffect(() => {
     async function loadAddress() {
@@ -105,14 +70,30 @@ function AddressPage() {
       <Breadcrumbs
         items={[
           { label: 'Home', to: '/' },
-          { label: shortenHash(address) },
+          { label: label?.name || shortenHash(address) },
         ]}
       />
 
       <h2>Address</h2>
       <p className="subtitle mono">{address}</p>
 
+      {label && (
+        <p className="entity-banner">
+          <span className={`entity-pill tag-${label.tags[0]}`}>{label.name}</span>
+          <span className="muted">Tags: {label.tags.join(', ')}</span>
+        </p>
+      )}
+
+      <div className="action-row">
+        <Link className="address-button action-link" to={`/trace/${address}`}>
+          Trace hops
+        </Link>
+      </div>
+
       <div className="card">
+        <DetailRow label="Label">
+          {label ? label.name : 'Unknown / unlabeled'}
+        </DetailRow>
         <DetailRow label="Balance">{formatEther(balance)}</DetailRow>
         <DetailRow label="Recent Transfers">{formatValue(transfers.length)}</DetailRow>
       </div>
@@ -140,22 +121,10 @@ function AddressPage() {
                     </Link>
                   </div>
                   <DetailRow label="From">
-                    {transfer.from ? (
-                      <Link className="mono drill-link" to={`/address/${transfer.from}`} title={transfer.from}>
-                        {shortenHash(transfer.from)}
-                      </Link>
-                    ) : (
-                      'N/A'
-                    )}
+                    <AddressLabel address={transfer.from} />
                   </DetailRow>
                   <DetailRow label="To">
-                    {transfer.to ? (
-                      <Link className="mono drill-link" to={`/address/${transfer.to}`} title={transfer.to}>
-                        {shortenHash(transfer.to)}
-                      </Link>
-                    ) : (
-                      'N/A'
-                    )}
+                    <AddressLabel address={transfer.to} />
                   </DetailRow>
                   <DetailRow label="Value">{formatTransferValue(transfer)}</DetailRow>
                   <DetailRow label="Block">

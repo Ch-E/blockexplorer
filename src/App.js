@@ -5,6 +5,7 @@ import './App.css';
 import AddressPage from './pages/AddressPage';
 import BlockPage from './pages/BlockPage';
 import HomePage from './pages/HomePage';
+import TracePage from './pages/TracePage';
 import TransactionPage from './pages/TransactionPage';
 import { isValidAddress, isValidTxHash } from './utils';
 
@@ -67,6 +68,10 @@ function App() {
           <h1>Ethereum Block Explorer</h1>
         </Link>
         <p className="subtitle">Browse recent blocks, transactions, and addresses</p>
+        <nav className="app-nav">
+          <Link to="/">Blocks</Link>
+          <Link to="/trace">Hop Tracer</Link>
+        </nav>
         <SearchBar />
       </header>
 
@@ -75,6 +80,8 @@ function App() {
         <Route path="/block/:blockId" component={BlockPage} />
         <Route path="/tx/:txHash" component={TransactionPage} />
         <Route path="/address/:address" component={AddressPage} />
+        <Route exact path="/trace" component={TracePage} />
+        <Route path="/trace/:address" component={TracePage} />
         <Route>
           <p className="inline-error">Page not found.</p>
         </Route>

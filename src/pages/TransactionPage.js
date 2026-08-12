@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import alchemy from '../alchemy';
+import AddressLabel from '../components/AddressLabel';
 import Breadcrumbs from '../components/Breadcrumbs';
 import DetailRow from '../components/DetailRow';
 import LoadingState from '../components/LoadingState';
@@ -109,28 +110,18 @@ function TransactionPage() {
           {formatValue(transaction.transactionIndex ?? receipt?.transactionIndex)}
         </DetailRow>
         <DetailRow label="From">
-          {transaction.from ? (
-            <Link className="mono drill-link" to={`/address/${transaction.from}`}>
-              {formatValue(transaction.from)}
-            </Link>
-          ) : (
-            'N/A'
-          )}
+          <AddressLabel address={transaction.from} />
         </DetailRow>
         <DetailRow label="To">
           {transaction.to ? (
-            <Link className="mono drill-link" to={`/address/${transaction.to}`}>
-              {formatValue(transaction.to)}
-            </Link>
+            <AddressLabel address={transaction.to} />
           ) : (
             <span>Contract creation</span>
           )}
         </DetailRow>
         {receipt?.contractAddress && (
           <DetailRow label="Contract Address">
-            <Link className="mono drill-link" to={`/address/${receipt.contractAddress}`}>
-              {formatValue(receipt.contractAddress)}
-            </Link>
+            <AddressLabel address={receipt.contractAddress} />
           </DetailRow>
         )}
         <DetailRow label="Value">{formatEther(transaction.value)}</DetailRow>
@@ -166,9 +157,7 @@ function TransactionPage() {
                   <span className="muted">Index {formatValue(log.logIndex)}</span>
                 </div>
                 <DetailRow label="Address">
-                  <Link className="mono drill-link" to={`/address/${log.address}`}>
-                    {shortenHash(log.address)}
-                  </Link>
+                  <AddressLabel address={log.address} />
                 </DetailRow>
                 <DetailRow label="Topics">{formatValue(log.topics?.length)}</DetailRow>
                 {log.topics?.[0] && (
